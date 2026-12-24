@@ -581,6 +581,15 @@ setTimeout(function(){ document.documentElement.classList.remove('fwait'); }, 30
 .sbtn.main{background:#12867A;border-color:#12867A;color:#fff}
 .sbtn.main:hover{background:#0F7469}
 .sbtn:disabled{opacity:.45;cursor:default}
+/* かくしてテスト・どの税金かな？ */
+.wtest{flex:0 0 auto;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.3rem .6rem;margin-top:.4rem}
+.wtest .scnt:empty{display:none}
+[data-set="w"] .wtest .scnt{color:#6A40A8}
+[data-set="w"] .wtest .sbtn{border-color:#CDB9EC;color:#6A40A8}
+[data-set="w"] .wtest .sbtn.main{background:#7B4FB8;border-color:#7B4FB8;color:#fff}
+.wpic.wq{display:grid;place-items:center;background:#FFF1C2;color:#D8352C;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:2.4rem}
+.wbig .wpic.wq{font-size:8rem}
+.wboard.hid .wbig{inset:-4px;padding:4px}   /* テスト中、うしろのカードのわくが見えないようにする */
 /* 砂防ダムの映像 */
 .dam2{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
 .damfig{min-height:0;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.45rem;
@@ -638,11 +647,16 @@ setTimeout(function(){ document.documentElement.classList.remove('fwait'); }, 30
 
         <!-- ---------- 資料（いろいろな税金・住民の願い・災害の直後・砂防ダム） ---------- -->
         <div class="setwrap" data-set="s" style="--accent:#12867A">
-          <div class="sbar" id="sbar"><button data-s="1" class="on"><b>1</b><span>いろいろな<span class="xl">税金</span></span></button><button data-s="2"><b>2</b><span>住民の願いが<span class="xl">実現するまで</span></span></button><button data-s="3"><b>3</b><span>災害が<span class="xl">発生した直後</span></span></button><button data-s="4"><b>4</b><span>砂防ダム<span class="xl"></span></span></button></div>
+          <div class="sbar" id="sbar"><button data-s="1" class="on"><b>1</b><span>いろいろな<span class="xl">税金</span></span></button><button data-s="2"><b>2</b><span>住民の願いが<span class="xl">実現するまで</span></span></button><button data-s="3"><b>3</b><span>災害が<span class="xl">発生した直後</span></span></button><button data-s="4"><b>4</b><span>砂防ダム<span class="xl"></span></span></button><button data-s="5"><b>5</b><span>まとめ</span></button></div>
 
           <div class="spane on" data-s="1">
             <div class="wdocs">
-              <div class="wboard"><div class="wgridbox"><div class="wgrid sgrid" id="taxGrid"></div></div></div>
+              <div class="wboard"><div class="wgridbox"><div class="wgrid sgrid" id="taxGrid"></div></div>
+                <div class="wtest">
+                  <span class="scnt" id="tqCnt"></span>
+                  <button class="sbtn main" id="tqGo">どの税金かな？</button>
+                  <button class="sbtn" id="tqAgain">はじめから</button>
+                </div></div>
               <div class="wdetail">
                 <div class="wd-head">
                   <span class="wd-no" id="taxNo"></span><b class="wd-word" id="taxWord"></b>
@@ -652,7 +666,7 @@ setTimeout(function(){ document.documentElement.classList.remove('fwait'); }, 30
                   </div>
                 </div>
                 <p class="wd-txt" id="taxTxt"></p>
-                <p class="wd-tip">カードをおすと、左で絵が大きくなります。大きくなった絵をおすと、一覧にもどります。税金は、国や都道府県、市（区）町村におさめます。</p>
+                <p class="wd-tip" id="taxTip">カードをおすと、左で絵が大きくなります。大きくなった絵をおすと、一覧にもどります。税金は、国や都道府県、市（区）町村におさめます。</p>
               </div>
             </div>
           </div>
@@ -688,6 +702,16 @@ setTimeout(function(){ document.documentElement.classList.remove('fwait'); }, 30
               <button class="sbtn" id="damReset">はじめにもどす</button>
             </div>
           </div>
+
+          <div class="spane" data-s="5">
+            <div class="sfig"><svg class="sfig-svg" viewBox="0 0 1200 740" preserveAspectRatio="xMidYMid meet" role="img" aria-label="願いが政治のはたらきで実現するまでのまとめ" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','M PLUS Rounded 1c',sans-serif"><rect width="1200" height="740" rx="22" fill="#F3FAF8"/><rect x="170" y="18" width="280" height="46" rx="23" fill="#C2577A"/><text x="310.0" y="50" font-size="26" fill="#fff" font-weight="700" text-anchor="middle">わたしたちの願い</text><rect x="500" y="18" width="330" height="46" rx="23" fill="#1E6FA8"/><text x="665.0" y="50" font-size="26" fill="#fff" font-weight="700" text-anchor="middle">政治のはたらき</text><rect x="880" y="18" width="300" height="46" rx="23" fill="#12867A"/><text x="1030.0" y="50" font-size="26" fill="#fff" font-weight="700" text-anchor="middle">実現したこと</text><rect x="16" y="78" width="138" height="170" rx="14" fill="#FDEBF1" stroke="#C9CFD6" stroke-width="3"/><text x="85" y="161.0" font-size="24" fill="#1f2a44" font-weight="700" text-anchor="middle">子育て</text><text x="85" y="193.0" font-size="20" fill="#1f2a44" font-weight="700" text-anchor="middle">（足立区）</text><rect x="170" y="78" width="280" height="170" rx="14" fill="#fff" stroke="#E3A9BC" stroke-width="3"/><text x="310" y="153.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="middle">子どもをあずけて、</text><text x="310" y="189.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="middle">安心して働きたい。</text><polygon points="454,154.0 474,154.0 474,143.0 496,163.0 474,183.0 474,172.0 454,172.0" fill="#E8963A"/><rect x="500" y="78" width="330" height="170" rx="14" fill="#fff" stroke="#8DB9DD" stroke-width="3"/><text x="515.0" y="151.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="start">区役所が予算案をつくり、</text><text x="545.0" y="193.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="start">区議会が</text><g class="hz" tabindex="0" role="button" aria-label="かくれていることば"><rect class="hz-hit" x="645.0" y="165.5" width="65.0" height="37.5" rx="9"/><g class="hz-a"><text x="677.5" y="193.0" font-size="25" fill="#D8352C" font-weight="900" text-anchor="middle">議決</text></g><g class="hz-c"><rect x="645.0" y="165.5" width="65.0" height="37.5" rx="9"/><text x="677.5" y="194.0" font-size="27" text-anchor="middle">？</text></g></g><text x="710.0" y="193.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="start">する。</text><polygon points="834,154.0 854,154.0 854,143.0 876,163.0 854,183.0 854,172.0 834,172.0" fill="#E8963A"/><rect x="880" y="78" width="304" height="170" rx="14" fill="#fff" stroke="#8CCABF" stroke-width="3"/><clipPath id="s5c0"><rect x="888" y="88" width="124" height="150" rx="9"/></clipPath><image data-pic="t1c4" x="888" y="88" width="124" height="150" preserveAspectRatio="xMidYMid slice" clip-path="url(#s5c0)"/><text x="1021" y="134.0" font-size="20" fill="#1f2a44" font-weight="700" text-anchor="start">保育園が増えて、</text><text x="1021" y="170.0" font-size="20" fill="#1f2a44" font-weight="700" text-anchor="start">待機児童が</text><text x="1021" y="206.0" font-size="20" fill="#1f2a44" font-weight="700" text-anchor="start">0人になった。</text><rect x="16" y="262" width="138" height="170" rx="14" fill="#FFF3DC" stroke="#C9CFD6" stroke-width="3"/><text x="85" y="345.0" font-size="24" fill="#1f2a44" font-weight="700" text-anchor="middle">災害</text><text x="85" y="377.0" font-size="20" fill="#1f2a44" font-weight="700" text-anchor="middle">（豪雨）</text><rect x="170" y="262" width="280" height="170" rx="14" fill="#fff" stroke="#E3A9BC" stroke-width="3"/><text x="310" y="337.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="middle">もとのくらしに</text><text x="310" y="373.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="middle">もどりたい。</text><polygon points="454,338.0 474,338.0 474,327.0 496,347.0 474,367.0 474,356.0 454,356.0" fill="#E8963A"/><rect x="500" y="262" width="330" height="170" rx="14" fill="#fff" stroke="#8DB9DD" stroke-width="3"/><text x="540.0" y="314.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="start">国や県、市が協力して</text><text x="527.5" y="356.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="start">復旧を進め、地域の人と</text><g class="hz" tabindex="0" role="button" aria-label="かくれていることば"><rect class="hz-hit" x="557.5" y="370.5" width="65.0" height="37.5" rx="9"/><g class="hz-a"><text x="590.0" y="398.0" font-size="25" fill="#D8352C" font-weight="900" text-anchor="middle">復興</text></g><g class="hz-c"><rect x="557.5" y="370.5" width="65.0" height="37.5" rx="9"/><text x="590.0" y="399.0" font-size="27" text-anchor="middle">？</text></g></g><text x="622.5" y="398.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="start">に取り組む。</text><polygon points="834,338.0 854,338.0 854,327.0 876,347.0 854,367.0 854,356.0 834,356.0" fill="#E8963A"/><rect x="880" y="262" width="304" height="170" rx="14" fill="#fff" stroke="#8CCABF" stroke-width="3"/><clipPath id="s5c1"><rect x="888" y="272" width="124" height="150" rx="9"/></clipPath><image data-pic="t3c5" x="888" y="272" width="124" height="150" preserveAspectRatio="xMidYMid slice" clip-path="url(#s5c1)"/><text x="1021" y="318.0" font-size="20" fill="#1f2a44" font-weight="700" text-anchor="start">砂防ダムができ、</text><text x="1021" y="354.0" font-size="20" fill="#1f2a44" font-weight="700" text-anchor="start">同じ被害を</text><text x="1021" y="390.0" font-size="20" fill="#1f2a44" font-weight="700" text-anchor="start">ふせいでいる。</text><rect x="16" y="446" width="138" height="170" rx="14" fill="#E6F3E3" stroke="#C9CFD6" stroke-width="3"/><text x="85" y="529.0" font-size="24" fill="#1f2a44" font-weight="700" text-anchor="middle">まちづくり</text><text x="85" y="561.0" font-size="20" fill="#1f2a44" font-weight="700" text-anchor="middle">（水俣市）</text><rect x="170" y="446" width="280" height="170" rx="14" fill="#fff" stroke="#E3A9BC" stroke-width="3"/><text x="310" y="521.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="middle">水俣病のあやまちを</text><text x="310" y="557.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="middle">くり返したくない。</text><polygon points="454,522.0 474,522.0 474,511.0 496,531.0 474,551.0 474,540.0 454,540.0" fill="#E8963A"/><rect x="500" y="446" width="330" height="170" rx="14" fill="#fff" stroke="#8DB9DD" stroke-width="3"/><text x="552.5" y="498.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="start">国や県と協力して、</text><g class="hz" tabindex="0" role="button" aria-label="かくれていることば"><rect class="hz-hit" x="557.5" y="512.5" width="65.0" height="37.5" rx="9"/><g class="hz-a"><text x="590.0" y="540.0" font-size="25" fill="#D8352C" font-weight="900" text-anchor="middle">環境</text></g><g class="hz-c"><rect x="557.5" y="512.5" width="65.0" height="37.5" rx="9"/><text x="590.0" y="541.0" font-size="27" text-anchor="middle">？</text></g></g><text x="622.5" y="540.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="start">を大切にする</text><text x="540.0" y="582.0" font-size="25" fill="#1f2a44" font-weight="700" text-anchor="start">まちづくりを進める。</text><polygon points="834,522.0 854,522.0 854,511.0 876,531.0 854,551.0 854,540.0 834,540.0" fill="#E8963A"/><rect x="880" y="446" width="304" height="170" rx="14" fill="#fff" stroke="#8CCABF" stroke-width="3"/><clipPath id="s5c2"><rect x="888" y="456" width="124" height="150" rx="9"/></clipPath><image data-pic="w24" x="888" y="456" width="124" height="150" preserveAspectRatio="xMidYMid slice" clip-path="url(#s5c2)"/><text x="1021" y="502.0" font-size="20" fill="#1f2a44" font-weight="700" text-anchor="start">ごみを分けて</text><text x="1021" y="538.0" font-size="20" fill="#1f2a44" font-weight="700" text-anchor="start">集め、SDGs</text><text x="1021" y="574.0" font-size="20" fill="#1f2a44" font-weight="700" text-anchor="start">未来都市に。</text><rect x="16" y="634" width="1168" height="92" rx="14" fill="#FFF1D6" stroke="#E3B866" stroke-width="3"/><text x="228.2" y="672" font-size="26" fill="#1f2a44" font-weight="700" text-anchor="start">取り組みには、わたしたちがおさめた</text><g class="hz" tabindex="0" role="button" aria-label="かくれていることば"><rect class="hz-hit" x="670.2" y="643.4" width="67.6" height="39.0" rx="9"/><g class="hz-a"><text x="704.0" y="672" font-size="26" fill="#D8352C" font-weight="900" text-anchor="middle">税金</text></g><g class="hz-c"><rect x="670.2" y="643.4" width="67.6" height="39.0" rx="9"/><text x="704.0" y="673" font-size="28" text-anchor="middle">？</text></g></g><text x="737.8" y="672" font-size="26" fill="#1f2a44" font-weight="700" text-anchor="start">が使われています。</text><text x="600" y="711" font-size="24" fill="#5A3E0E" font-weight="700" text-anchor="middle">わたしたちの願いは、政治のはたらきによって実現していきます。</text></svg></div>
+            <div class="sctl">
+              <p class="stip">「？」をおすと、ことばが出ます。もう一度おすと、かくれます。</p>
+              <span class="scnt"></span>
+              <button class="sbtn main" data-all="1">ぜんぶ出す</button>
+              <button class="sbtn" data-all="0">ぜんぶかくす</button>
+            </div>
+          </div>
         </div>
 
         <!-- ---------- 重要語句（説明だけ・12まいずつ切りかえ） ---------- -->
@@ -696,6 +720,11 @@ setTimeout(function(){ document.documentElement.classList.remove('fwait'); }, 30
             <div class="wboard" id="wboard">
               <div class="wgridbox" id="wgridbox"><div class="wgrid" id="wgrid"></div></div>
               <div class="wpager" id="wpager"></div>
+              <div class="wtest">
+                <span class="scnt" id="wtCnt"></span>
+                <button class="sbtn main" id="wtGo">かくしてテスト</button>
+                <button class="sbtn" id="wtHide">ぜんぶかくす</button>
+              </div>
             </div>
             <div class="wdetail">
               <div class="wd-head">
@@ -706,7 +735,7 @@ setTimeout(function(){ document.documentElement.classList.remove('fwait'); }, 30
                 </div>
               </div>
               <p class="wd-txt" id="wdTxt"></p>
-              <p class="wd-tip">カードをおすと、左で絵が大きくなります。大きくなった絵をおすと、一覧にもどります。</p>
+              <p class="wd-tip" id="wdTip">カードをおすと、左で絵が大きくなります。大きくなった絵をおすと、一覧にもどります。</p>
             </div>
           </div>
         </div>
@@ -961,6 +990,22 @@ const TASKS = [
               {t:'<mark>情報を集めて</mark>、何をするかを決める。',ok:true},
               {t:'<mark>地元の有志</mark>だけでつくる。',ok:false},
             ]},
+        ]},
+      { type:'term', name:'復旧か復興か', only:[1,4], shuffle:true,
+        prompt:'「復旧」と「復興」の、どちらでしょう。',
+        rev:'▶ もとどおりにする＝復旧、活気を取りもどす＝復興',
+        opts:[ ['復旧'], ['復興'] ],
+        rows:[
+          { t:'土砂でうまった道路を直して、前のように通れるようにしたよ。', ans:'復旧',
+            hint:{words:['前のように通れる']} },
+          { t:'止まっていた水道や電気を、また使えるようにしたよ。', ans:'復旧',
+            hint:{words:['また使える']} },
+          { t:'家に入った土砂をかたづけて、もとの生活にもどれるようにしたよ。', ans:'復旧',
+            hint:{words:['もとの生活にもどれる']} },
+          { t:'新しい祭りを開いて、町に人が集まり、にぎやかになったよ。', ans:'復興',
+            hint:{words:['にぎやかになった']} },
+          { t:'地元の人が交流館をつくり、地域に活気が出てきたよ。', ans:'復興',
+            hint:{words:['活気が出てきた']} },
         ]},
     ]},
 
@@ -1832,6 +1877,12 @@ const W_PER = 12;
 const wgrid = document.getElementById('wgrid'), wpager = document.getElementById('wpager'),
       wboard = document.getElementById('wgridbox');
 let wPage = 0, wCur = 0;
+/* かくしてテスト：wTest＝テスト中か、wSeen＝答えを出した語句。絵の中にも語句の字があるので、絵もいっしょにかくす */
+let wTest = false;
+const wSeen = new Set();
+const wHid = i=>wTest && !wSeen.has(i);
+/* 説明の文の中に、答えの語句そのものがあれば「〇〇」にする */
+function wMask(d){ return d.t.replace(/\[([^:\]]+):[^\]]+\]/g, (m, k)=>(k === d.w || k === d.rb) ? '〇〇' : m); }
 /* ふりがな：rb があれば、その字だけにふる（土のう・炊き出し） */
 function wRuby(d){
   if(d.wr) return d.wr.replace(/\[([^:\]]+):([^\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
@@ -1864,8 +1915,8 @@ function wShowPage(p){
     if(i >= WORDS.length){ b.className = 'wcard blank'; b.tabIndex = -1; wgrid.appendChild(b); continue; }
     b.className = 'wcard' + (i === wCur ? ' on' : '');
     b.dataset.i = i;
-    b.innerHTML = '<span class="wno">' + (i+1) + '</span>' + wPic(i, false) + '<span class="wcap">' + wRuby(WORDS[i]) + '</span>';
-    b.setAttribute('aria-label', (i+1) + ' ' + WORDS[i].w);
+    b.innerHTML = '<span class="wno">' + (i+1) + '</span>' + (wHid(i) ? '<div class="wpic wq">？</div>' : wPic(i, false)) + '<span class="wcap">' + (wHid(i) ? '？' : wRuby(WORDS[i])) + '</span>';
+    b.setAttribute('aria-label', (i+1) + ' ' + (wHid(i) ? 'かくれている語句' : WORDS[i].w));
     b.addEventListener('click', ()=>{ wSelect(i); wOpenBig(i); });
     wgrid.appendChild(b);
   }
@@ -1875,8 +1926,8 @@ function wShowPage(p){
 function wSelect(i){
   wCur = i;
   document.getElementById('wdNo').textContent = i + 1;
-  document.getElementById('wdWord').innerHTML = wRuby(WORDS[i]);
-  document.getElementById('wdTxt').innerHTML = wordTxtHTML(WORDS[i].t);
+  document.getElementById('wdWord').innerHTML = wHid(i) ? '？' : wRuby(WORDS[i]);
+  document.getElementById('wdTxt').innerHTML = wordTxtHTML(wHid(i) ? wMask(WORDS[i]) : WORDS[i].t);
   wgrid.querySelectorAll('.wcard').forEach(c=>c.classList.toggle('on', +c.dataset.i === i));
 }
 function wCloseBig(){ const o = wboard.querySelector('.wbig'); if(o) o.remove(); }
@@ -1884,6 +1935,12 @@ function wOpenBig(i){
   wCloseBig();
   const big = document.createElement('div');
   big.className = 'wbig';
+  if(wHid(i)){
+    big.innerHTML = '<div class="wpic wq">？</div><span class="wbigcap">この語句は何かな</span><span class="wback">「？」をおすと、答えが出ます</span>';
+    big.addEventListener('click', ()=>{ wSeen.add(i); wShowPage(wPage); wSelect(i); wOpenBig(i); wtDraw(); });
+    wboard.appendChild(big);
+    return;
+  }
   big.innerHTML = wPic(i, true) + '<span class="wbigcap">' + wRuby(WORDS[i]) + '</span>' +
     '<span class="wback">絵をおすと、カードの一覧にもどります</span>';
   big.addEventListener('click', wCloseBig);
@@ -1900,6 +1957,19 @@ function wStep(dir){
 document.getElementById('wdPrev').addEventListener('click', ()=>wStep(-1));
 document.getElementById('wdNext').addEventListener('click', ()=>wStep(1));
 if(WORDS.length){ wShowPage(0); wSelect(0); }
+/* かくしてテスト のボタン */
+const WTIP = document.getElementById('wdTip').textContent;
+function wtDraw(){
+  document.getElementById('wboard').classList.toggle('hid', wTest);
+  document.getElementById('wtCnt').textContent = wTest ? '出した語句 ' + wSeen.size + ' / ' + WORDS.length : '';
+  document.getElementById('wtGo').textContent = wTest ? 'テストをおわる' : 'かくしてテスト';
+  document.getElementById('wtHide').style.display = wTest ? '' : 'none';
+  document.getElementById('wdTip').textContent = wTest ? '説明を読んで、どの語句かを考えましょう。左の大きな「？」をおすと、答えが出ます。「‹ ›」で、つぎの語句にうつります。' : WTIP;
+}
+function wtSet(on){ wTest = on; wSeen.clear(); wShowPage(on ? 0 : wPage); wSelect(on ? 0 : wCur); if(on) wOpenBig(0); wtDraw(); }
+document.getElementById('wtGo').addEventListener('click', ()=>wtSet(!wTest));
+document.getElementById('wtHide').addEventListener('click', ()=>wtSet(true));
+wtDraw();
 </script>
 
 <!-- ============================================================
@@ -1913,6 +1983,7 @@ if(WORDS.length){ wShowPage(0); wSelect(0); }
     { title:'住民の願いが実現するまでの流れを、たしかめよう。' },
     { title:'災害が発生した直後の政治のはたらきを、たしかめよう。' },
     { title:'砂防ダムは、土石流からまちをどのように守るのだろう。' },
+    { title:'政治は、わたしたちの願いをどのように実現しているのだろう。' },
   ];
   /* いろいろな税金（説明の書き方は重要語句と同じ：[漢字:よみ]・{ }は赤字・「。」で行を分ける） */
   const TAXES = [
@@ -1958,13 +2029,13 @@ if(WORDS.length){ wShowPage(0); wSelect(0); }
 
   /* ---- 1. いろいろな税金 ---- */
   const grid = document.getElementById('taxGrid');
-  let tCur = 0;
+  let tCur = 0, tQ = false;
   TAXES.forEach((d, i)=>{
     const b = document.createElement('button');
     b.className = 'wcard'; b.dataset.i = i;
     b.innerHTML = '<span class="wno">' + (i+1) + '</span><div class="wpic has" style="background-image:url(\'' + d.img + '\')"></div><span class="wcap">' + wRuby(d) + '</span>';
     b.setAttribute('aria-label', (i+1) + ' ' + d.w);
-    b.addEventListener('click', ()=>{ taxSelect(i); taxOpenBig(i); });
+    b.addEventListener('click', ()=>{ if(tQ){ tqAnswer(i, b); return; } taxSelect(i); taxOpenBig(i); });
     grid.appendChild(b);
   });
   function taxSelect(i){
@@ -1994,6 +2065,41 @@ if(WORDS.length){ wShowPage(0); wSelect(0); }
   document.getElementById('taxPrev').addEventListener('click', ()=>taxStep(-1));
   document.getElementById('taxNext').addEventListener('click', ()=>taxStep(1));
   taxSelect(0);
+  /* どの税金かな？（説明の1文めを見て、合うカードをえらぶ） */
+  const tqStamp = mkStamp(grid.closest('.wboard')), taxTip = document.getElementById('taxTip'), TTIP = taxTip.textContent;
+  const taxNav = document.getElementById('taxPrev').parentNode;
+  let tqList = [], tqDone = 0, tqWait = false, tqGen = 0;
+  const tqMark = i=>grid.querySelectorAll('.wcard').forEach(c=>c.classList.toggle('on', +c.dataset.i === i));
+  function tqShow(){
+    const fin = tqDone === tqList.length;
+    tqMark(-1);
+    document.getElementById('tqCnt').textContent = '○ ' + tqDone + ' / ' + tqList.length;
+    document.getElementById('taxNo').textContent = fin ? '○' : tqDone + 1;
+    document.getElementById('taxWord').textContent = fin ? 'ぜんぶできました' : 'どの税金かな？';
+    document.getElementById('taxTxt').innerHTML = fin ? '' : wordTxtHTML(TAXES[tqList[tqDone]].t.split('。')[0].replace(/[{}]/g, ''));
+    taxTip.textContent = fin ? '「はじめから」をおすと、もう一度できます。' : '合う税金のカードを、左からえらんでおしましょう。';
+  }
+  function tqStart(){ tqGen++; taxCloseBig(); tqStamp.classList.remove('pop'); tqList = shuffle(TAXES.map((d, i)=>i)); tqDone = 0; tqWait = false; tqShow(); }
+  function tqAnswer(i, b){
+    if(tqWait || tqDone >= tqList.length) return;
+    if(i !== tqList[tqDone]){ b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'), 360); return; }
+    const my = tqGen;
+    tqWait = true; tqMark(i); playPinpon();
+    document.getElementById('taxWord').innerHTML = wRuby(TAXES[i]);
+    document.getElementById('tqCnt').textContent = '○ ' + (tqDone + 1) + ' / ' + tqList.length;
+    setTimeout(()=>{ if(my !== tqGen) return; tqWait = false; tqDone++; tqShow(); if(tqDone === tqList.length) popStamp(tqStamp); }, 1300);
+  }
+  function tqSet(on){
+    tQ = on;
+    document.getElementById('tqGo').textContent = on ? '説明にもどる' : 'どの税金かな？';
+    document.getElementById('tqAgain').style.display = on ? '' : 'none';
+    taxNav.style.visibility = on ? 'hidden' : '';
+    if(on) tqStart();
+    else { tqGen++; tqStamp.classList.remove('pop'); document.getElementById('tqCnt').textContent = ''; taxTip.textContent = TTIP; taxSelect(tCur); }
+  }
+  document.getElementById('tqGo').addEventListener('click', ()=>tqSet(!tQ));
+  document.getElementById('tqAgain').addEventListener('click', tqStart);
+  tqSet(false);
 
   /* ---- 2・3. かくれたことば（おすと出る・もう一度おすとかくれる） ---- */
   panes.filter(p=>p.querySelector('.sfig')).forEach(p=>{
@@ -2008,6 +2114,12 @@ if(WORDS.length){ wShowPage(0); wSelect(0); }
       items.forEach(h=>h.classList.toggle('open', b.dataset.all === '1')); upd();
     }));
     upd();
+  });
+
+  /* ---- 5. まとめの絵（課題と重要語句の絵を、そのまま使う） ---- */
+  wrap.querySelectorAll('image[data-pic]').forEach(m=>{
+    const k = m.dataset.pic;
+    m.setAttribute('href', k[0] === 'w' ? WORD_IMG[k.slice(1)] : IMG[k]);
   });
 
   /* ---- 4. 砂防ダムの映像（土石流） ---- */
