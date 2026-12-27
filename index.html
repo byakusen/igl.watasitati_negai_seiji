@@ -519,6 +519,14 @@ html.fwait .app{visibility:hidden}
   .qhead p{flex:0 1 auto}
   .qhead .cnt{min-width:4.5em}
 }
+/* 問題のわく：上に「問題・番号・○の数」、下に問題文の青い帯 */
+.qhead{flex-wrap:wrap;gap:.45rem .6rem}
+.qhead p{order:1;flex:1 0 100%;font-size:1.6rem;line-height:1.35;background:#E9F0F9;
+  border-left:.5rem solid var(--accent);border-radius:8px;padding:.35rem .9rem;align-content:center}
+@media (max-width:600px){
+  .qhead{gap:.35rem .5rem}
+  .qhead p{font-size:1.25rem;border-left-width:.4rem;padding:.3rem .6rem}
+}
 </style>
 <script>
 /* フォント待ち：⑤のしくみが早めに外す。うごかなくても3秒で必ず出す */
